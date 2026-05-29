@@ -9,7 +9,9 @@ export const sendToken = async (user, statusCode, res) => {
         ),
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax'
+        sameSite: process.env.NODE_ENV === "production"
+                ? "none"
+                : "lax"
     };
 
     res.status(statusCode)
@@ -21,7 +23,6 @@ export const sendToken = async (user, statusCode, res) => {
                 _id: user._id,
                 name: user.name,
                 email: user.email,
-                role: user.role
             }
         });
 };
