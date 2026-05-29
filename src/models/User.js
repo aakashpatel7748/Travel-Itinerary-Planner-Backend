@@ -51,7 +51,6 @@ userSchema.methods.getJwtToken = async function () {
     return jwt.sign(
         {
             id: this._id,
-            role: this.role,
         },
         process.env.JWT_SECRET,
         {

@@ -39,7 +39,6 @@ export const authContoller = catchAsyncError(async (req, res, next) => {
             name,
             email,
             password,
-            role: 'user'
         });
 
         await sendToken(user, 201, res);
